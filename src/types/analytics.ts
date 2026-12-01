@@ -26,6 +26,7 @@ export interface MenuPerformanceItem {
   name: string;
   category: MenuCategory;
   emoji: string;
+  image?: string;
   portionsSold: number;
   revenue: number;
   hppTotal: number;

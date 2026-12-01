@@ -42,6 +42,37 @@ function formatCompactRupiah(value: number): string {
   return String(value);
 }
 
+function MenuThumbnail({
+  name,
+  emoji,
+  image,
+}: {
+  name: string;
+  emoji: string;
+  image?: string;
+}) {
+  const [isBroken, setIsBroken] = useState(false);
+
+  if (image && !isBroken) {
+    return (
+      <div className="w-8 h-8 rounded-lg bg-white border border-[#EAECEF] p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+        <img
+          src={image}
+          alt={name}
+          onError={() => setIsBroken(true)}
+          className="w-full h-full object-contain"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <span className="w-8 h-8 rounded-lg bg-[#F6F7F8] flex items-center justify-center text-base leading-none shrink-0">
+      {emoji}
+    </span>
+  );
+}
+
 export default function AnalyticsDashboard({ sessionOrders }: AnalyticsDashboardProps) {
   const [period, setPeriod] = useState<AnalyticsPeriod>('daily');
   const [data, setData] = useState<DashboardAnalyticsResponse | null>(null);
@@ -484,7 +515,7 @@ export default function AnalyticsDashboard({ sessionOrders }: AnalyticsDashboard
                       <span className="w-5 h-5 rounded-full bg-[#F6F7F8] text-gray-600 font-bold text-[11px] flex items-center justify-center shrink-0">
                         {index + 1}
                       </span>
-                      <span className="text-base leading-none">{menu.emoji}</span>
+                      <MenuThumbnail name={menu.name} emoji={menu.emoji} image={menu.image} />
                       <span className="font-semibold text-gray-800 truncate">{menu.name}</span>
                     </div>
 
@@ -557,8 +588,8 @@ export default function AnalyticsDashboard({ sessionOrders }: AnalyticsDashboard
                   key={menu.menuId}
                   className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F6F7F8]"
                 >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-base leading-none">{menu.emoji}</span>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <MenuThumbnail name={menu.name} emoji={menu.emoji} image={menu.image} />
                     <div className="min-w-0">
                       <p className="text-xs font-semibold text-gray-800 truncate">
                         {menu.name}

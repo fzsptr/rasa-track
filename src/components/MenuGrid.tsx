@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, X, Check, ChevronDown, Bell } from 'lucide-react';
+import { Search, X, Check, ChevronDown } from 'lucide-react';
 import { CATEGORIES } from '../data/menuData';
 import { getCategoryCounts } from '../services/posService';
 import type { CategoryFilter, MenuItem } from '../types/pos';
@@ -13,10 +13,7 @@ interface MenuGridProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
   cartMap: Record<string, number>;
-  cartLength: number;
   onAddItem: (item: MenuItem) => void;
-  onSaveOrder: () => void;
-  onCheckout: () => void;
 }
 
 export default function MenuGrid({
@@ -27,10 +24,7 @@ export default function MenuGrid({
   searchQuery,
   onSearchChange,
   cartMap,
-  cartLength,
   onAddItem,
-  onSaveOrder,
-  onCheckout,
 }: MenuGridProps) {
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
@@ -149,33 +143,6 @@ export default function MenuGrid({
             })}
           </div>
         )}
-      </div>
-
-      {/* Bottom Action Bar matching reference (Desktop) */}
-      <div className="hidden lg:flex px-5 py-3.5 items-center justify-end gap-3 shrink-0">
-        <div className="flex-1 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            disabled={cartLength === 0}
-            onClick={onSaveOrder}
-            className="px-6 py-2.5 rounded-full bg-[#F5B400] hover:bg-[#E0A400] disabled:bg-gray-200 disabled:text-gray-400 text-white font-semibold text-[13px] transition-colors cursor-pointer disabled:cursor-not-allowed"
-          >
-            Simpan pesanan
-          </button>
-
-          <button
-            type="button"
-            disabled={cartLength === 0}
-            onClick={onCheckout}
-            className="px-16 py-2.5 rounded-full bg-[#4DB82C] hover:bg-[#42A324] disabled:bg-gray-200 disabled:text-gray-400 text-white font-semibold text-[13px] transition-colors cursor-pointer disabled:cursor-not-allowed shadow-xs"
-          >
-            Bayar
-          </button>
-        </div>
-
-        <div className="w-10 h-10 rounded-full bg-[#E5E7EB] text-gray-600 flex items-center justify-center shrink-0">
-          <Bell className="w-4 h-4" />
-        </div>
       </div>
     </section>
   );

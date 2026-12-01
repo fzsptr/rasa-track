@@ -7,6 +7,7 @@ import {
   QrCode,
   ShoppingBag,
   Utensils,
+  UtensilsCrossed,
   MessageSquarePlus,
   RotateCcw,
   X,
@@ -132,8 +133,8 @@ export default function OrderPanel({
         <div className="flex-1 overflow-y-auto px-4 py-2 divide-y divide-[#F1F2F4]">
           {cart.length === 0 ? (
             <div className="h-full min-h-[140px] flex flex-col items-center justify-center text-center py-6">
-              <div className="w-12 h-12 rounded-2xl bg-[#F6F7F8] flex items-center justify-center text-2xl mb-2">
-                🍛
+              <div className="w-12 h-12 rounded-2xl bg-[#EDF7EA] text-[#4DB82C] flex items-center justify-center mb-2.5">
+                <UtensilsCrossed className="w-6 h-6" />
               </div>
               <p className="text-sm font-semibold text-gray-600">Pilih menu terlebih dahulu</p>
               <p className="text-xs text-gray-400 mt-0.5">

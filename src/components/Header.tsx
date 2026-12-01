@@ -1,11 +1,10 @@
-import { Menu, ChevronDown, ClipboardList } from 'lucide-react';
+import { Menu, ChevronDown } from 'lucide-react';
 
 interface HeaderProps {
-  savedCount: number;
   onToggleSidebar: () => void;
 }
 
-export default function Header({ savedCount, onToggleSidebar }: HeaderProps) {
+export default function Header({ onToggleSidebar }: HeaderProps) {
   return (
     <header className="h-14 bg-white border-b border-[#EAECEF] px-5 flex items-center justify-between shrink-0">
       <div className="flex items-center gap-4">
@@ -20,15 +19,6 @@ export default function Header({ savedCount, onToggleSidebar }: HeaderProps) {
       </div>
 
       <div className="flex items-center gap-5">
-        <div className="relative text-gray-500">
-          <ClipboardList className="w-5 h-5" />
-          {savedCount > 0 && (
-            <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
-              {savedCount}
-            </span>
-          )}
-        </div>
-
         <div className="flex items-center gap-2.5 cursor-pointer">
           <div className="w-8 h-8 rounded-full bg-[#4DB82C] text-white flex items-center justify-center text-sm font-semibold">
             W

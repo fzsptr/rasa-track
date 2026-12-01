@@ -1,4 +1,5 @@
 import { DEFAULT_MENU_HPP, MOCK_ANALYTICS_BY_PERIOD } from '../data/analyticsData';
+import { getMenuImage } from '../data/menuData';
 import type { CreateOrderPayload } from '../types/pos';
 import type {
   AnalyticsPeriod,
@@ -29,8 +30,14 @@ export async function fetchDashboardAnalytics(
     lastUpdated: new Date().toISOString(),
     summary: { ...base.summary },
     salesTrend: base.salesTrend.map((point) => ({ ...point })),
-    topMenus: base.topMenus.map((item) => ({ ...item })),
-    lowPerformingMenus: base.lowPerformingMenus.map((item) => ({ ...item })),
+    topMenus: base.topMenus.map((item) => ({
+      ...item,
+      image: item.image ?? getMenuImage(item.name),
+    })),
+    lowPerformingMenus: base.lowPerformingMenus.map((item) => ({
+      ...item,
+      image: item.image ?? getMenuImage(item.name),
+    })),
     paymentChannels: base.paymentChannels.map((ch) => ({ ...ch })),
     orderTypes: base.orderTypes.map((ot) => ({ ...ot })),
   };

@@ -31,7 +31,6 @@ export default function App() {
   const [orderType, setOrderType] = useState<OrderType>('dine-in');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('tunai');
   const [orderNumber, setOrderNumber] = useState<number>(101);
-  const [savedCount, setSavedCount] = useState<number>(0);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState<boolean>(false);
   const [sessionOrders, setSessionOrders] = useState<CreateOrderPayload[]>([]);
 
@@ -98,13 +97,6 @@ export default function App() {
     setCart([]);
   };
 
-  const handleSaveOrder = () => {
-    if (cart.length === 0) return;
-    setSavedCount((prev) => prev + 1);
-    setCart([]);
-    setOrderNumber((prev) => prev + 1);
-  };
-
   const handleConfirmPayment = async () => {
     const payload: CreateOrderPayload = {
       orderNumber,
@@ -140,7 +132,6 @@ export default function App() {
 
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <Header
-          savedCount={savedCount}
           onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
         />
 
@@ -154,10 +145,7 @@ export default function App() {
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
               cartMap={cartMap}
-              cartLength={cart.length}
               onAddItem={handleAddItem}
-              onSaveOrder={handleSaveOrder}
-              onCheckout={() => setIsPaymentModalOpen(true)}
             />
 
             <OrderPanel
