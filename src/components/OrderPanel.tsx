@@ -15,6 +15,8 @@ import {
 import type { CartItem, OrderType, PaymentMethod } from '../types/pos';
 import { formatRupiah } from '../utils/formatCurrency';
 
+const QUICK_AMOUNTS = [20000, 50000, 100000] as const;
+
 interface OrderPanelProps {
   orderNumber: number;
   cart: CartItem[];
@@ -26,7 +28,7 @@ interface OrderPanelProps {
   onUpdateNote: (id: string, note: string) => void;
   onRemoveItem: (id: string) => void;
   onClearCart: () => void;
-  onCheckout: () => void;
+  onCheckout: (cashReceived: number) => void;
   isMobileOpen: boolean;
   onCloseMobile: () => void;
 }
@@ -47,9 +49,23 @@ export default function OrderPanel({
   onCloseMobile,
 }: OrderPanelProps) {
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
+  const [customCash, setCustomCash] = useState<string | null>(null);
 
   const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  const cashInputValue =
+    cart.length === 0 ? '' : (customCash ?? String(totalPrice));
+  const numericCash = Number(cashInputValue) || 0;
+  const change = numericCash - totalPrice;
+  const canCheckout =
+    cart.length > 0 && (paymentMethod === 'qris' || numericCash >= totalPrice);
+
+  const handleCheckoutClick = () => {
+    if (!canCheckout) return;
+    onCheckout(paymentMethod === 'tunai' ? numericCash : totalPrice);
+    setCustomCash(null);
+  };
 
   return (
     <>
@@ -82,7 +98,10 @@ export default function OrderPanel({
               {cart.length > 0 && (
                 <button
                   type="button"
-                  onClick={onClearCart}
+                  onClick={() => {
+                    onClearCart();
+                    setCustomCash(null);
+                  }}
                   className="inline-flex items-center gap-1 text-xs font-medium text-red-600 hover:text-red-700 hover:bg-red-50 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -263,6 +282,54 @@ export default function OrderPanel({
             </div>
           </div>
 
+          {paymentMethod === 'tunai' && cart.length > 0 && (
+            <div className="space-y-2 pt-1">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">
+                  Uang Diterima (Rp)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={cashInputValue}
+                  onChange={(e) => setCustomCash(e.target.value)}
+                  className="w-full px-3 py-2 text-sm font-bold text-gray-900 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-[#4DB82C]"
+                />
+              </div>
+
+              <div className="grid grid-cols-4 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setCustomCash(null)}
+                  className="py-1.5 px-1.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-[11px] font-semibold text-gray-700 cursor-pointer"
+                >
+                  Uang Pas
+                </button>
+                {QUICK_AMOUNTS.map((amt) => (
+                  <button
+                    key={amt}
+                    type="button"
+                    onClick={() => setCustomCash(String(amt))}
+                    className="py-1.5 px-1.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-[11px] font-semibold text-gray-700 cursor-pointer"
+                  >
+                    {amt / 1000}rb
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-gray-200">
+                <span className="text-xs font-semibold text-gray-600">Kembalian</span>
+                <span
+                  className={`text-sm font-bold ${
+                    change >= 0 ? 'text-[#35941D]' : 'text-red-600'
+                  }`}
+                >
+                  {change >= 0 ? formatRupiah(change) : 'Uang kurang'}
+                </span>
+              </div>
+            </div>
+          )}
+
           <div className="flex items-center justify-between pt-1">
             <span className="text-sm font-semibold text-gray-600">Total Tagihan</span>
             <span className="text-xl font-extrabold text-gray-900">
@@ -272,8 +339,8 @@ export default function OrderPanel({
 
           <button
             type="button"
-            disabled={cart.length === 0}
-            onClick={onCheckout}
+            disabled={!canCheckout}
+            onClick={handleCheckoutClick}
             className="w-full py-3 rounded-full bg-[#4DB82C] hover:bg-[#42A324] disabled:bg-gray-200 disabled:text-gray-400 text-white font-semibold text-sm shadow-xs transition-all cursor-pointer disabled:cursor-not-allowed active:scale-[0.99]"
           >
             Bayar Sekarang

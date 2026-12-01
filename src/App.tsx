@@ -4,7 +4,7 @@ import Sidebar, { type NavSection } from './components/Sidebar';
 import Header from './components/Header';
 import OrderPanel from './components/OrderPanel';
 import MenuGrid from './components/MenuGrid';
-import PaymentModal from './components/PaymentModal';
+import PaymentModal, { type PaymentReceipt } from './components/PaymentModal';
 import AnalyticsDashboard from './components/AnalyticsDashboard';
 import { MENU_ITEMS } from './data/menuData';
 import { fetchMenus, filterMenus, submitOrder } from './services/posService';
@@ -31,7 +31,7 @@ export default function App() {
   const [orderType, setOrderType] = useState<OrderType>('dine-in');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('tunai');
   const [orderNumber, setOrderNumber] = useState<number>(101);
-  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState<boolean>(false);
+  const [paymentReceipt, setPaymentReceipt] = useState<PaymentReceipt | null>(null);
   const [sessionOrders, setSessionOrders] = useState<CreateOrderPayload[]>([]);
 
   useEffect(() => {
@@ -97,7 +97,7 @@ export default function App() {
     setCart([]);
   };
 
-  const handleConfirmPayment = async () => {
+  const handleConfirmPayment = async (cashReceived: number) => {
     const payload: CreateOrderPayload = {
       orderNumber,
       orderType,
@@ -115,8 +115,14 @@ export default function App() {
     await submitOrder(payload);
 
     setSessionOrders((prev) => [...prev, payload]);
-    setIsPaymentModalOpen(false);
     setIsMobileCartOpen(false);
+    setPaymentReceipt({
+      orderNumber,
+      orderType,
+      paymentMethod,
+      totalAmount,
+      cashReceived,
+    });
     setCart([]);
     setOrderNumber((prev) => prev + 1);
   };
@@ -159,10 +165,7 @@ export default function App() {
               onUpdateNote={handleUpdateNote}
               onRemoveItem={handleRemoveItem}
               onClearCart={handleClearCart}
-              onCheckout={() => {
-                setIsMobileCartOpen(false);
-                setIsPaymentModalOpen(true);
-              }}
+              onCheckout={handleConfirmPayment}
               isMobileOpen={isMobileCartOpen}
               onCloseMobile={() => setIsMobileCartOpen(false)}
             />
@@ -229,15 +232,8 @@ export default function App() {
       </div>
 
       <PaymentModal
-        key={`${isPaymentModalOpen}-${totalAmount}-${paymentMethod}`}
-        isOpen={isPaymentModalOpen}
-        onClose={() => setIsPaymentModalOpen(false)}
-        totalAmount={totalAmount}
-        paymentMethod={paymentMethod}
-        onPaymentMethodChange={setPaymentMethod}
-        orderType={orderType}
-        orderNumber={orderNumber}
-        onConfirmPayment={handleConfirmPayment}
+        receipt={paymentReceipt}
+        onClose={() => setPaymentReceipt(null)}
       />
     </div>
   );

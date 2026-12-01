@@ -211,7 +211,7 @@ export default function AnalyticsDashboard({ sessionOrders }: AnalyticsDashboard
         <div className="bg-white border border-[#EAECEF] rounded-2xl p-4 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-gray-500">Total Omset</span>
-            <span className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
+            <span className="w-8 h-8 rounded-full bg-[#EDF7EA] text-[#2F8E1A] flex items-center justify-center">
               <Wallet className="w-4 h-4" />
             </span>
           </div>
@@ -328,11 +328,11 @@ export default function AnalyticsDashboard({ sessionOrders }: AnalyticsDashboard
             </div>
             <div className="flex items-center gap-4 text-xs">
               <span className="inline-flex items-center gap-1.5 text-gray-600">
-                <span className="w-2.5 h-2.5 rounded-sm bg-blue-500" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#4DB82C]" />
                 Omset
               </span>
               <span className="inline-flex items-center gap-1.5 text-gray-600">
-                <span className="w-2.5 h-2.5 rounded-sm bg-[#4DB82C]" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#A7E095]" />
                 Profit
               </span>
             </div>
@@ -343,8 +343,8 @@ export default function AnalyticsDashboard({ sessionOrders }: AnalyticsDashboard
             {hoveredPoint ? (
               <div className="inline-flex items-center gap-3 px-3 py-1 rounded-full bg-[#F6F7F8] border border-[#EAECEF] text-xs">
                 <span className="font-bold text-gray-800">{hoveredPoint.label}</span>
-                <span className="text-blue-600">
-                  Omset: <strong>{formatRupiah(hoveredPoint.revenue)}</strong>
+                <span className="text-gray-600">
+                  Omset: <strong className="text-gray-900">{formatRupiah(hoveredPoint.revenue)}</strong>
                 </span>
                 <span className="text-[#2F8E1A]">
                   Profit: <strong>{formatRupiah(hoveredPoint.profit)}</strong>
@@ -377,11 +377,11 @@ export default function AnalyticsDashboard({ sessionOrders }: AnalyticsDashboard
                   <div className="w-full max-w-12 flex items-end justify-center gap-1 flex-1">
                     <div
                       style={{ height: `${revHeight}%` }}
-                      className="flex-1 bg-blue-500 group-hover:bg-blue-600 rounded-t-md transition-all duration-300"
+                      className="flex-1 bg-[#4DB82C] group-hover:bg-[#3EA31F] rounded-t-md transition-all duration-300"
                     />
                     <div
                       style={{ height: `${profitHeight}%` }}
-                      className="flex-1 bg-[#4DB82C] group-hover:bg-[#3EA31F] rounded-t-md transition-all duration-300"
+                      className="flex-1 bg-[#A7E095] group-hover:bg-[#8CD475] rounded-t-md transition-all duration-300"
                     />
                   </div>
                 </div>
