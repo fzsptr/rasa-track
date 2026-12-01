@@ -5,12 +5,14 @@ import Header from './components/Header';
 import OrderPanel from './components/OrderPanel';
 import MenuGrid from './components/MenuGrid';
 import PaymentModal from './components/PaymentModal';
+import AnalyticsDashboard from './components/AnalyticsDashboard';
 import { MENU_ITEMS } from './data/menuData';
 import { fetchMenus, filterMenus, submitOrder } from './services/posService';
 import { formatRupiah } from './utils/formatCurrency';
 import type {
   CartItem,
   CategoryFilter,
+  CreateOrderPayload,
   MenuItem,
   OrderType,
   PaymentMethod,
@@ -31,6 +33,7 @@ export default function App() {
   const [orderNumber, setOrderNumber] = useState<number>(101);
   const [savedCount, setSavedCount] = useState<number>(0);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState<boolean>(false);
+  const [sessionOrders, setSessionOrders] = useState<CreateOrderPayload[]>([]);
 
   useEffect(() => {
     fetchMenus().then(setMenuItems);
@@ -103,7 +106,7 @@ export default function App() {
   };
 
   const handleConfirmPayment = async () => {
-    await submitOrder({
+    const payload: CreateOrderPayload = {
       orderNumber,
       orderType,
       paymentMethod,
@@ -115,8 +118,11 @@ export default function App() {
         note: item.note,
       })),
       totalAmount,
-    });
+    };
 
+    await submitOrder(payload);
+
+    setSessionOrders((prev) => [...prev, payload]);
     setIsPaymentModalOpen(false);
     setIsMobileCartOpen(false);
     setCart([]);
@@ -207,6 +213,8 @@ export default function App() {
               </button>
             </div>
           </main>
+        ) : activeNav === 'dashboard' ? (
+          <AnalyticsDashboard sessionOrders={sessionOrders} />
         ) : (
           <main className="flex-1 flex items-center justify-center p-6">
             <div className="bg-white border border-[#EAECEF] rounded-2xl p-8 max-w-md w-full text-center space-y-3">
@@ -215,7 +223,6 @@ export default function App() {
               </p>
               <h2 className="text-lg font-bold text-gray-900">
                 {activeNav === 'riwayat' && 'Riwayat Penjualan'}
-                {activeNav === 'dashboard' && 'Dashboard Analitik Pemilik'}
                 {activeNav === 'menu-hpp' && 'Manajemen Menu & HPP'}
               </h2>
               <p className="text-sm text-gray-500">

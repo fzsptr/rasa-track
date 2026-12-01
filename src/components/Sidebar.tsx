@@ -36,7 +36,9 @@ export default function Sidebar({
 }: SidebarProps) {
   const handleSelect = (id: NavSection) => {
     onSelectNav(id);
-    onCloseMobile();
+    if (window.innerWidth < 1024) {
+      onCloseMobile();
+    }
   };
 
   return (

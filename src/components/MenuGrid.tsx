@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, X, Check, ChevronDown, Plus, Bell } from 'lucide-react';
+import { Search, X, Check, ChevronDown, Bell } from 'lucide-react';
 import { CATEGORIES } from '../data/menuData';
 import { getCategoryCounts } from '../services/posService';
 import type { CategoryFilter, MenuItem } from '../types/pos';
@@ -147,11 +147,6 @@ export default function MenuGrid({
                 </button>
               );
             })}
-
-            {/* Add Placeholder Tile like reference */}
-            <div className="bg-white rounded-xl p-3.5 flex items-center justify-center min-h-[142px] border border-transparent shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[#4DB82C]">
-              <Plus className="w-7 h-7 stroke-[2.5]" />
-            </div>
           </div>
         )}
       </div>

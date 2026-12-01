@@ -17,11 +17,6 @@ export default function Header({ savedCount, onToggleSidebar }: HeaderProps) {
         >
           <Menu className="w-5 h-5" />
         </button>
-
-        <div className="flex items-center gap-1.5 text-[13px] font-medium text-[#4DB82C]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#4DB82C]" />
-          <span>Online</span>
-        </div>
       </div>
 
       <div className="flex items-center gap-5">
